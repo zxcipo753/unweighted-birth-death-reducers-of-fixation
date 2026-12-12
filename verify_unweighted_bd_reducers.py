@@ -132,9 +132,9 @@ def sturm(p, order, large):
     need(variations(seq, False) == 1 and variations(seq, True) == 1,
          'classical Sturm variations')
     need(root_count(seq) == 0, 'Sturm positive root')
-    # Second independent count on the original polynomial. This is a
-    # complete generalized Sturm chain with Euclidean negative remainders.
-    # p' and X+c have the same strict sign at every possible positive root.
+    # The generalized Sturm chain (p, X+2, -p(-2)) is a redundant
+    # consistency check. The monomial coefficient signs already established
+    # above imply that p' and X+2 are both strictly positive for every X > 0.
     need(all(x > 0 for x in f) and any(diff(p)), 'coefficient support')
     c = 2
     rem = 0

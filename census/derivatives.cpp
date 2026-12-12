@@ -1,6 +1,7 @@
 // Exact rational reconstruction data for every graph in the census.
 // A base-p digit vector encodes N H times the slope with a uniqueness bound.
 // No graph is discarded on the basis of numerical approximation.
+#include "io.hpp"
 #include <algorithm>
 #include <array>
 #include <cstdint>
@@ -38,6 +39,8 @@ struct System {
     bool reg = true;
     for (int i = 0; i < n; i++) {
       h[i] = __builtin_popcount(adj[i]);
+      if (!h[i])
+        census::fail("graph code", "isolated vertex");
       l = lcm(l, h[i]);
       reg &= h[i] == h[0];
     }
@@ -175,8 +178,10 @@ void scan(const W *data, int len, Stats *a, bool print) {
   }
 }
 int main(int argc, char **argv) {
-  int jobs = argc > 1 ? atoi(argv[1]) : 1,
-      limit = argc > 2 ? atoi(argv[2]) : 10;
+  if (argc > 4)
+    census::fail("usage", "derivatives [workers [limit [graph-code]]]");
+  int jobs = argc > 1 ? census::workers(argv[1]) : 1;
+  int limit = argc > 2 ? census::number(argv[2], 2, 10, "limit (2..10)") : 10;
   for (n = 2; n <= limit; n++) {
     m = 0;
     for (int i = 0; i < n; i++)
@@ -185,29 +190,19 @@ int main(int argc, char **argv) {
     if (argc > 3) {
       if (n == limit) {
         Stats a;
-        W g = strtoull(argv[3], nullptr, 10);
+        W g = census::number(argv[3], 1, (W(1) << m) - 1, "graph code");
         scan(&g, 1, &a, true);
         if (a.regular)
           puts("regular");
       }
       continue;
     }
-    char file[48];
-    snprintf(file, sizeof(file), "census/g%d.bin", n);
-    FILE *f = fopen(file, "rb");
-    if (!f)
-      return 1;
-    fseek(f, 0, SEEK_END);
-    int total = ftell(f) / 8;
-    rewind(f);
-    vector<W> data(total);
-    if (fread(data.data(), 8, total, f) != size_t(total))
-      abort();
-    fclose(f);
+    const auto data = census::graphs(n);
+    int total = data.size();
     vector<thread> workers;
     vector<Stats> results(jobs);
     for (int i = 0; i < jobs; i++) {
-      int l = total * i / jobs, r = total * (i + 1) / jobs;
+      int l = data.size() * i / jobs, r = data.size() * (i + 1) / jobs;
       workers.emplace_back(scan, data.data() + l, r - l, &results[i], false);
     }
     Stats all;

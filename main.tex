@@ -23,20 +23,20 @@
 \maketitle
 
 \begin{abstract}
-Can an unweighted graph lower the fixation probability of both beneficial
-and deleterious mutants under \Bd{} updating? We give the first such
-connected simple undirected graph for a uniformly placed mutant.
 Take four cliques of orders \(6,10,10,6\) in a path and join consecutive
-cliques completely. A six-variable coalescence calculation selects the
-clique sizes by exact tangency to the well-mixed fixation curve at
-neutrality. After removal of \(r^{31}(r-1)^2\), the gap is a quotient
-of two polynomials with strictly positive integer coefficients.
-We certify this identity on the entire positive fitness axis by solving
-coefficient equations on \(3{,}001\) transient orbits. Separately, an
-exact census of all \(11{,}989{,}763\) connected simple graphs of orders
-two through ten finds that only the \(221\) regular graphs have the
-required neutral slope. The minimum order of a reducer thus lies between
-\(11\) and \(32\).
+cliques completely. Under \Bd{} updating this unweighted graph reduces
+fixation for both beneficial and deleterious mutants placed uniformly
+at random. The construction and the exclusion of such reducers on
+simple undirected graphs through order ten were disclosed earlier by
+\texttt{woud420}~\cite{Woud}. We give an independent exact formula
+for the fixation gap. After extracting \(r^{31}(r-1)^2\), the
+determinant normalization gives a quotient of polynomials of degrees
+\(2959\) and \(2994\) with strictly positive integer coefficients
+in the monomial basis. We certify every coefficient by integer
+arithmetic on \(3{,}001\) transient orbits. We also classify the
+neutral slope exactly for all \(11{,}989{,}763\) connected simple
+graphs of orders two through ten. Only the \(221\) regular graphs
+match the well-mixed slope.
 \end{abstract}
 
 \section{The unweighted problem}
@@ -81,33 +81,69 @@ order at least four as precisely the cycles
 
 For integers \(a,b\ge2\), let \(G_{a,b}\) consist of disjoint cliques of
 orders \(a,b,b,a\), in this order, with all edges between consecutive
-cliques and no further edges. Our answer uses \(G=G_{6,10}\). Its
+cliques and no further edges. Write \(G=G_{6,10}\). Its
 \(32\) vertices have degrees \(15\) and \(25\), and it has
 \(2\binom{6}{2}+2\binom{10}{2}+2\cdot6\cdot10+10^2=340\) edges.
+
+We arrived at \(G\) independently of \texttt{woud420}~\cite{Woud},
+who disclosed it earlier on December 12, 2026. That proof uses
+Bernstein comparisons on subintervals to obtain the quantitative bounds
+\[
+ 1-\frac{\rho_G(r)}{m_{32}(r)}\ge
+ \begin{cases}
+ (1-r)^2/10 & (0<r<1),\\
+ (r-1)^2/(210r^4) & (r>1).
+ \end{cases}
+\]
+The same work classifies the entire symmetric four-clique family
+and proves strict reduction also for \(G_{21,15}\) of order \(72\).
+We show that the sign can be read directly from the monomial
+coefficients of a single normalized rational function.
 
 \begin{theorem}\label{thm:main}
 The unweighted loopless undirected graph \(G_{6,10}\) is a Bd reducer
 of fixation under uniform initialization. More precisely,
 \begin{equation}\label{eq:gap}
- m_{32}(r)-\rho_G(r)=\frac{r^{31}(r-1)^2 C(r)}{D(r)} ,
+ m_{32}(r)-\rho_G(r)=\frac{r^{31}(r-1)^2 C(r)}{D(r)} .
 \end{equation}
-where \(C,D\in\mathbb Z[r]\) have degrees \(2959,2994\), respectively.
-Every coefficient of both polynomials is strictly positive.
+With the determinant normalization in \eqref{eq:ratio} and
+\eqref{eq:polys}, \(C,D\in\mathbb Z[r]\) have degrees \(2959,2994\),
+respectively. All \(2{,}960\) monomial coefficients of \(C\) and all
+\(2{,}995\) of \(D\) are strictly positive.
 \end{theorem}
+
+Complementation forces a common factor \((1+r)^{38}\) in the
+determinants. Reflection reduces the integer calculation to half the
+coefficient equations and one central check. Coprimality modulo
+\(65521\) rules out any further common polynomial factor. This gives
+the entire fixation curve, including
+its curvature at neutrality and both endpoint coefficients
+(Section~\ref{sec:limits}).
+
+For small graphs, \texttt{woud420}~\cite[commit \texttt{e67f4c9f}]{Woud}
+already excluded reducers through order ten by filtering at high
+fitness and checking derivatives on the remaining graphs. We determine
+the exact neutral slope even for graphs eliminated by that filter.
+This gives exact comparisons throughout Table~2 of Allen et al.~\cite{Allen21}
+and extends Kang's exact slope test
+\cite[Corollary~3.3]{Kang} beyond order seven.
 
 \begin{theorem}\label{thm:census}
 Among the \(11{,}989{,}763\) isomorphism classes of connected simple
-undirected graphs with \(2\le N\le10\), precisely the \(221\) regular
-graphs satisfy \(\rho_G'(1)=(N-1)/(2N)\). None is a reducer or an
-amplifier of fixation.
+loopless undirected unweighted graphs with \(2\le N\le10\) under
+uniform initialization, the neutral slope \(\rho_G'(1)\) is below
+\((N-1)/(2N)\) in \(675{,}408\) cases, equal in \(221\), and above
+in \(11{,}314{,}134\). Equality holds precisely for the regular graphs.
+None is a reducer or an amplifier of fixation.
 \end{theorem}
 
-Together the theorems put the smallest possible order of an unweighted
-Bd reducer in \([11,32]\). Their proofs are independent. The first
-uses a single integer certificate for one graph. The second replaces
-the numerical slope comparisons of Allen et al.~\cite{Allen21} by
-exact ones and extends the exclusion of Kang~\cite{Kang} through
-order ten.
+Thus for connected simple loopless undirected unweighted graphs under
+uniform initialization, the minimum order of a Bd reducer remains
+in \([11,32]\)~\cite{Woud}. The two proofs are independent.
+Section~\ref{sec:modules} explains how eliminating internal meeting
+times via module Laplacians led us to \(G\). We also give a weighted
+loopless directed graph with asymmetric support and the same fixation
+curve, and a four-vertex unit-weight reducer with loops.
 
 \section{The neutral constraint}
 
@@ -168,8 +204,11 @@ Either requires exact equality of the first derivatives.
 
 \subsection{Computing the derivative by coalescence}
 
-We give the weak-selection calculation in the time units used below
-(cf.~\cite{Allen21}). Give each arrow \(i\to j\) a neutral rate
+For undirected graphs the pair equation and slope formula below
+are Kang's~\cite[Lemma~3.1, equations (3.1) and (3.4)]{Kang}
+(see also~\cite{Allen21}). We give the argument for general directed
+row-stochastic \(P\) with strongly connected support, allowing loops.
+Give each arrow \(i\to j\) a neutral rate
 \(p_{ij}\) and multiply it by \(r\) when the parent is mutant.
 The resulting continuous-time chain has the same fixation equations.
 For two neutral ancestral lineages let \(\tau_{ij}\) be their expected
@@ -349,6 +388,18 @@ Both \(F_1,F_2\) are positive. Uniqueness in \eqref{eq:meet} implies
 that \(L\) is nonsingular. Thus the tangency condition is precisely
 the Diophantine equation \(J(a,b)=0\).
 
+With \(c=a-1\), our \(J\) equals
+\((c+2b)[c(c+3b)+c+2b]-cb^3\), the factor obtained by
+\texttt{woud420}~\cite[commit \texttt{0b204ccd}]{Woud}.
+That classification parametrizes the positive integral solutions by
+\[
+ a=(v+1)(v^2+v+1),\qquad b=(v^2+2v+2)(v+1)/v
+\]
+with \(v\) positive and rational. The first equation makes \(v\)
+an integer by the rational root theorem, and the second forces
+\(v\mid2\). The two pairs are \((6,10)\) and \((21,15)\).
+For selecting the smaller graph the following elementary bounds suffice.
+
 \begin{proposition}\label{prop:min}
 Every integral solution of \(J(a,b)=0\) with \(a,b\ge2\) has
 \(a\ge6\) and \(b\ge10\). Equality in both bounds is attained.
@@ -370,10 +421,11 @@ throughout \([2,5]\), and the monotonicity just proved excludes those
 values of \(a\) for all \(b\ge11\).
 \end{proof}
 
-Another solution is \((21,15)\), of order \(72\). This certifies only
-tangency for that graph. For \((6,10)\) one can bypass the determinant
-expansion altogether by substituting the six table entries directly
-into \eqref{eq:six} and \eqref{eq:slope}.
+Tangency alone does not imply reduction. The Bernstein certificates
+of \texttt{woud420}~\cite{Woud} prove strict reduction for both pairs.
+For \((6,10)\) the six table entries verify tangency directly in
+\eqref{eq:six} and \eqref{eq:slope}. We next compute the full gap for
+this pair.
 
 The middle join is the only route between the two halves of the path,
 so lineages in opposite halves must cross this bottleneck to meet.
@@ -553,7 +605,9 @@ give \(\widehat A/\widehat B=A/B_*\), so \(\widehat B\) divides \(B_*\)
 over \(\mathbb Q\). Their degrees agree and both constant terms are
 \(16\prod_s d_s\). Thus \(\widehat B=B_*\), \(\widehat P=P_*\) and
 \(\widehat A=A\). In particular the rational function in
-\eqref{eq:ratio} is reduced up to a constant.
+\eqref{eq:ratio} is reduced up to a constant. In particular the
+common factor of \(\Delta\) and \(6\Delta_o+10\Delta_i\) is exactly
+\((1+r)^{38}\) up to a nonzero rational scalar.
 
 \subsection{The sign for every positive fitness}
 
@@ -621,14 +675,15 @@ change. A common zero of \(f,f'\) would force \(R=0\). Crossing a
 zero of \(f\) therefore decreases the variation by one. Removing the
 factor \(r^{31}\) from \(Q\) excludes only the endpoint zero.
 
-For each original polynomial \(p=Q,D\) a second, generalized Sturm
-chain is the full signed Euclidean sequence
+For \(p=Q,D\) we use the generalized Sturm chain
 \[
                   p(r),\qquad r+2,\qquad -p(-2).
 \]
-In both cases \(p(-2)\ne0\). The middle term has the sign of \(p'\)
-at any positive root, since the coefficient test gives \(p'(r)>0\)
-there. The endpoint variations agree and \(Q(1),D(1)>0\).
+as a redundant consistency check. In both cases \(p(-2)\ne0\)
+and the endpoint variations agree. The justification uses the
+coefficient signs already proved above, which imply \(p'(r)>0\)
+for \(r>0\). Thus \(r+2\) has the required sign at any positive
+root of \(p\).
 
 \subsection{Reproducing the coefficient calculation}
 
@@ -697,7 +752,10 @@ as \(r\downarrow0\).
 
 \subsection{Extinction at high fitness}
 
-Suppose there are no loops and \(N\ge3\). Set \(z=1/r\) and write
+Kang~\cite[Lemma~3.2, equation (3.8)]{Kang} gives the high-fitness
+coefficient for undirected graphs. Here \(P\) may be any directed
+row-stochastic matrix with strongly connected support and no loops,
+and \(N\ge3\). Set \(z=1/r\) and write
 \eqref{eq:dir} for extinction \(1-f_S\), dividing through by \(r\).
 At \(z=0\) the system is triangular in decreasing order of set size
 with positive diagonal \(u_S\). The same induction gives zero
@@ -758,7 +816,12 @@ evaluates \eqref{eq:high} on the labelled graph.
 
 \section{An exact census through ten vertices}\label{sec:census}
 
-For each order we compare \(\rho_G'(1)\) with \((N-1)/(2N)\).
+The exclusion of \texttt{woud420}~\cite[commit \texttt{e67f4c9f}]{Woud}
+uses the high-fitness test before the derivative test. We compare
+\(\rho_G'(1)\) with \((N-1)/(2N)\) on every graph, recovering all
+the numerical slope counts of Allen et al.~\cite[Table~2]{Allen21}
+in exact arithmetic, including the range of Kang's
+Corollary~3.3~\cite{Kang}.
 The last two columns count endpoint inequalities among \emph{all}
 graphs in the row, independently of the slope comparison.
 \begin{center}
@@ -863,6 +926,19 @@ exact rational value, and \(2Z=(N-1)H\) can be tested exactly.
 The modular factorizations succeeded at this prime for every
 nonregular graph in the census.
 
+For the finite-width bounds, \(M_{\nu\nu}\) is the sum of two scaled
+temperatures, so \(M_{\nu\nu}\le Nu\le25{,}200\). There are at most
+\(45\) rows, so \(b\le45\cdot16=720\). The digit array has room for
+all \(k\le55<64\) digits. Inductively \(|v_{j,\nu}|\le M_{\nu\nu}\),
+starting with \(v_0=\one\). Indeed \(0\le z_{j,\nu}<p\) and the nonpositive
+off-diagonal entries have absolute sum at most \(M_{\nu\nu}\). Thus
+\(|(Mz_j)_\nu|\le M_{\nu\nu}(p-1)\), and division by \(p\) preserves
+the bound on \(v_{j+1}\). Since \(p<2^{28}\), each modular triangular
+solve accumulates at most \(2p+44(p-1)^2<2^{62}\). If \(W<2^{30}\)
+is the sum of the weights in \eqref{eq:Z}, the incoming carry is at
+most \(W\) by induction. The weighted accumulator is therefore at
+most \(W+(p-1)W=pW<2^{58}\) before division.
+
 \subsection{Integer bounds for the signs}
 
 A separate calculation uses \(u=2520\) throughout, scaling \(M,h_i,H\)
@@ -894,8 +970,9 @@ one. Regular graphs have \(L_0=1\).
 
 \begin{proof}[Proof of Theorem~\ref{thm:census}]
 The generation argument covers every connected simple graph in the
-stated range. The exact slope test gives the equality column in the
-table, and the integer bounds separate every nonregular graph.
+stated range. The lifting calculation determines every nonregular
+slope exactly. The integer bounds certify the below and above columns
+independently.
 The \(221\) regular graphs are isothermal. Their entire curves equal
 \(m_N\), so none satisfies a strict inequality. For every other graph,
 the nonzero slope difference forces opposite signs on the two sides
@@ -904,9 +981,14 @@ of neutrality sufficiently close to one.
 
 \section{The search over regular modules}\label{sec:modules}
 
-The construction arose from a separate search in which each vertex
-of a connected template is replaced by a regular vertex-transitive
-module. Adjacent modules are joined completely. The nested family
+The four-clique path has two arms, each an outer clique attached to
+its own half of a central clique. The three- and four-arm extensions
+of \texttt{woud420}~\cite[commit \texttt{79f673f5}]{Woud} yield
+reducers of orders \(51\) and \(40\), respectively. Each arm uses
+two modules, so both examples lie outside our search over two to
+five modules. Our search allows any connected template in that range.
+We replace its vertices by regular vertex-transitive modules and
+join adjacent modules completely. The nested family
 starts with a vertex and repeatedly takes a disjoint union or complete
 join of identical copies. Consecutive operations of the same kind
 are combined. The simple family allows a singleton, a clique or an
@@ -998,9 +1080,10 @@ to the rest of the clique. Its complementary subset sends the same
 weight back. All interclique weights are unchanged. Normalizing the
 rows thus gives \eqref{eq:cut} for every subset, even though the
 triangle has lost some symmetries. The count process, its reflection
-quotient and the uniform singleton distribution on that quotient
-are unchanged. The directed graph has exactly the same \(\rho_G(r)\)
-for all \(r>0\).
+quotient and the distribution on the quotient induced by uniform
+singleton initialization are unchanged. The outer and inner singleton
+orbits have masses \(3/8\) and \(5/8\), respectively. Thus the weighted
+directed graph has exactly the same \(\rho_G(r)\) for all \(r>0\).
 
 \subsection{Unit loops and uniform slowdown}
 
@@ -1035,9 +1118,13 @@ the coefficient one degree above the denominator.
 The initial law is essential to the slope constraint. For temperature
 initialization, studied in connection with fixation and long-term
 evolution in \cite{Allen21,Sharma22,Sharma25}, the initial probability
-at \(i\) is \(T_i/N\), including any loop in \(T_i\).
+at \(i\) is \(T_i/N\), including any loop in \(T_i\). The following
+result is due to Allen et al.~\cite[Result~3, Theorem~5]{Allen15}.
+In their notation \(e_{ij}=p_{ij}/N\), so the birth rates are
+\(b_i=1/N\) and the death rates are \(d_i=T_i/N\). We give a short
+self-contained alternative proof using the concavity of the logarithm.
 
-\begin{proposition}
+\begin{proposition}[Allen et al., 2015]
 For every strongly connected replacement matrix,
 \(\rho_G^{\mathrm{temp}}(1)\le1/N\), with equality precisely when
 the matrix is isothermal.
@@ -1080,7 +1167,19 @@ Theorem~\ref{thm:main} that permits strict reduction on both sides.
 \section*{Author contributions and use of AI}
 Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
 
+\begingroup
+\small
 \begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{Allen15}
+B.~Allen, C.~Sample, Y.~Dementieva, R.~C.~Medeiros, C.~Paoletti
+and M.~A.~Nowak.
+The molecular clock of neutral evolution can be accelerated or slowed
+by asymmetric spatial structure.
+\emph{PLoS Comput. Biol.} \textbf{11}(2) (2015), e1004108.
+\doi{10.1371/journal.pcbi.1004108}.
 
 \bibitem{Allen20}
 B.~Allen, C.~Sample, R.~Jencks, J.~Withers, P.~Steinhagen,
@@ -1135,6 +1234,7 @@ of selection.
 \emph{Proc. Natl. Acad. Sci. USA} \textbf{119}(37) (2022), e2205424119.
 \doi{10.1073/pnas.2205424119}.
 
+\begin{samepage}
 \bibitem{Sharma25}
 N.~Sharma, S.~G.~Das, J.~Krug and A.~Traulsen.
 Graph-structured populations elucidate the role of deleterious
@@ -1142,5 +1242,17 @@ mutations in long-term evolution.
 \emph{Nat. Commun.} \textbf{16} (2025), 2355.
 \doi{10.1038/s41467-025-57552-9}.
 
+\bibitem{Woud}
+\texttt{woud420}.
+Bd reducers of fixation, \href{https://github.com/woud420/left-to-solve-biology}{\texttt{woud420/left-to-solve-biology}},
+December 12, 2026 (UTC).
+\href{https://github.com/woud420/left-to-solve-biology/blob/e67f4c9f0f724adeba61071d96e912ed1756c79c/evidence/bd-reducers-of-fixation-exist/woud420-4/README.md}{Exclusion through order ten (\texttt{e67f4c9f}, 01:44)},
+\href{https://github.com/woud420/left-to-solve-biology/blob/22a7dab7e95a4e978d2c11f47a14e01444fdb143/evidence/bd-reducers-of-fixation-exist/woud420-5/README.md}{the 32-vertex example (\texttt{22a7dab7}, 02:54)},
+\href{https://github.com/woud420/left-to-solve-biology/blob/0b204ccd0bb6b063d72a4fb201b27aec7424d3a7/evidence/bd-reducers-of-fixation-exist/woud420-6/README.md}{four-clique classification (\texttt{0b204ccd}, 02:57)}
+and \href{https://github.com/woud420/left-to-solve-biology/blob/79f673f5bb520772d6ca214d8740096c0b6b53db/evidence/bd-reducers-of-fixation-exist/woud420-8/README.md}{three and four arms (\texttt{79f673f5}, 04:06)}.
+See also \href{https://github.com/lefttosolve-bio/left-to-solve-biology/pull/316}{Left to Solve Biology, pull request \#316} (06:29:55), which cites the constructions.
+\end{samepage}
+
 \end{thebibliography}
+\endgroup
 \end{document}

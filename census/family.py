@@ -1,4 +1,4 @@
-"""Optional symbolic check of the integer condition in Section 3 (requires SymPy)."""
+"""Optional symbolic check of the integer condition in Section 4 (requires SymPy)."""
 
 from sympy import symbols, Matrix, factor, linear_eq_to_matrix
 

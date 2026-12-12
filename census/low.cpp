@@ -1,6 +1,6 @@
-// Rigorous outward rounding for the small-r coefficient. Any overflow risk or
-// inconclusive comparison is referred to the exact fraction routine in
-// small.py.
+// Rigorous outward rounding for the small-r coefficient. Overflow risk or
+// an inconclusive comparison makes the census fail.
+#include "io.hpp"
 #include <algorithm>
 #include <cstdint>
 #include <cstdio>
@@ -62,30 +62,22 @@ void scan(const W *p, int len, Stats *s) {
     if (!s->num[v]++)
       s->first[v] = p[i];
     if (v == 3)
-      printf("check %d %llu\n", n, (unsigned long long)p[i]);
+      fprintf(stderr, "inconclusive L0 comparison n=%d graph=%llu\n", n,
+              (unsigned long long)p[i]);
   }
 }
 int main(int argc, char **argv) {
-  int jobs = argc > 1 ? atoi(argv[1]) : 1;
+  if (argc > 2)
+    census::fail("usage", "low [workers]");
+  int jobs = argc > 1 ? census::workers(argv[1]) : 1;
   for (int i = 0; i < 1024; i++)
     cnt[i] = __builtin_popcount(i);
   for (n = 2; n <= 10; n++) {
-    char file[48];
-    snprintf(file, sizeof(file), "census/g%d.bin", n);
-    FILE *f = fopen(file, "rb");
-    if (!f)
-      return 1;
-    fseek(f, 0, SEEK_END);
-    int total = ftell(f) / 8;
-    rewind(f);
-    vector<W> data(total);
-    if (fread(data.data(), 8, total, f) != size_t(total))
-      abort();
-    fclose(f);
+    const auto data = census::graphs(n);
     vector<thread> workers;
     vector<Stats> results(jobs);
     for (int i = 0; i < jobs; i++) {
-      int l = total * i / jobs, r = total * (i + 1) / jobs;
+      int l = data.size() * i / jobs, r = data.size() * (i + 1) / jobs;
       workers.emplace_back(scan, data.data() + l, r - l, &results[i]);
     }
     Stats all;
@@ -101,5 +93,7 @@ int main(int argc, char **argv) {
            all.num[0], all.num[1], all.num[2], all.num[3],
            (unsigned long long)all.first[2]);
     fflush(stdout);
+    if (all.num[3])
+      return 1;
   }
 }

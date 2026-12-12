@@ -1,6 +1,7 @@
 // Complete joins prescribed by a connected template. Each module is a regular
 // cograph formed by repeated disjoint unions and joins of identical smaller
 // copies.
+#include "io.hpp"
 #include <algorithm>
 #include <array>
 #include <cstdint>
@@ -147,12 +148,12 @@ void recurse(int h, int avail) {
   found++;
 }
 int main(int argc, char **argv) {
-  if (argc < 5)
-    return 2;
-  k = atoi(argv[1]);
-  maxsum = atoi(argv[2]);
-  mode = atoi(argv[3]);
-  lo = atoi(argv[4]);
+  if (argc != 5)
+    census::fail("usage", "blocks modules max-order nested min-order");
+  k = census::number(argv[1], 2, MAX, "modules (2..6)");
+  maxsum = census::number(argv[2], k, 400, "maximum order (modules..400)");
+  mode = census::number(argv[3], 0, 1, "nested (0 or 1)");
+  lo = census::number(argv[4], k, maxsum, "minimum order (modules..maximum)");
   blocks.push_back({1, 0, {}, "1", -1});
   for (int t = 0; t < int(blocks.size()); t++) {
     Block A = blocks[t];
@@ -178,11 +179,7 @@ int main(int argc, char **argv) {
   for (int i = 0; i < k; i++)
     for (int j = 0; j < i; j++)
       pa[i][j] = pa[j][i] = r++;
-  char file[32];
-  snprintf(file, sizeof(file), "census/g%d.bin", k);
-  FILE *fp = fopen(file, "rb");
-  uint64_t mask;
-  while (fread(&mask, 8, 1, fp) == 1) {
+  for (uint64_t mask : census::graphs(k)) {
     fill_n(num, k, 0);
     for (int i = k - 1; i > 0; i--)
       for (int j = i - 1; j >= 0; j--, mask >>= 1)
@@ -203,7 +200,6 @@ int main(int argc, char **argv) {
     }
     recurse(0, maxsum);
   }
-  fclose(fp);
   printf("k=%d N=%d..%d nested=%d visits=%lld reg=%lld checked=%lld "
          "fallback=%lld hits=%lld\n",
          k, lo, maxsum, mode, visits, reg, checked, second, found);

@@ -1,10 +1,12 @@
 // Modular orbit recurrence. Only the resulting denominator is retained as a
 // certificate.
+#include "io.hpp"
 #include <algorithm>
 #include <atomic>
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
+#include <fstream>
 #include <numeric>
 #include <thread>
 #include <vector>
@@ -117,20 +119,40 @@ bool prime(U p) {
   return true;
 }
 int main(int argc, char **argv) {
-  FILE *file = fopen("census/pencil.dat", "r");
+  if (argc > 3)
+    census::fail("usage", "krylov [prime-count [workers]]");
+  int count = argc > 1 ? census::number(argv[1], 1, 980, "prime count (1..980)") : 1;
+  int jobs = argc > 2 ? census::workers(argv[2]) : 1;
+  const char *input = "census/pencil.dat";
+  ifstream file(input);
+  if (!file)
+    census::fail(input, "cannot open pencil");
   int n;
-  fscanf(file, "%d", &n);
-  if (n != N)
-    abort();
+  if (!(file >> n) || n != N)
+    census::fail(input, "expected 3001 rows");
   for (Row &r : inp) {
-    fscanf(file, "%u%u", &r.d, &r.a);
-    for (int j = 0; j < 8; j++)
-      fscanf(file, "%u%u", &r.j[j], &r.b[j]);
+    // All arrow weights together sum to 32 * 75 before row reduction.
+    if (!(file >> r.d >> r.a) || !r.d || !r.a || r.d > 32 * 75 || r.a > 32 * 75)
+      census::fail(input, "missing or invalid cut rate");
+    U sums[2] = {};
+    for (int j = 0; j < 8; j++) {
+      // N denotes a boundary target or padding.
+      if (!(file >> r.j[j] >> r.b[j]) || r.j[j] > N || r.b[j] > 32 * 75)
+        census::fail(input, "missing or invalid transition");
+      sums[j / 4] += r.b[j];
+    }
+    if (sums[0] != r.d || sums[1] != r.a)
+      census::fail(input, "transition sums disagree with cut rates");
   }
-  fclose(file);
-  int count = argc < 2 ? 1 : atoi(argv[1]), jobs = argc < 3 ? 1 : atoi(argv[2]);
+  file >> ws;
+  if (file.bad() || !file.eof())
+    census::fail(input, "read error or unexpected trailing data");
+  file.clear();
+  file.close();
+  if (file.fail())
+    census::fail(input, "cannot close pencil");
   vector<U> primes;
-  for (U q = (1u << 28) - 1; primes.size() < count; q -= 2)
+  for (U q = (1u << 28) - 1; primes.size() < size_t(count); q -= 2)
     if (prime(q))
       primes.push_back(q);
   atomic<int> idx(0);
@@ -155,12 +177,17 @@ int main(int argc, char **argv) {
     });
   for (auto &t : ts)
     t.join();
-  FILE *f = fopen("census/krylov.dat", "wb");
+  const char *output = "census/krylov.dat";
+  FILE *f = fopen(output, "wb");
+  if (!f)
+    census::fail(output, "cannot open recurrence file for writing");
   for (int i = 0; i < count; i++) {
     U l = res[i].size();
-    fwrite(&primes[i], 4, 1, f);
-    fwrite(&l, 4, 1, f);
-    fwrite(res[i].data(), 4, l, f);
+    if (fwrite(&primes[i], sizeof(U), 1, f) != 1 ||
+        fwrite(&l, sizeof(U), 1, f) != 1 ||
+        fwrite(res[i].data(), sizeof(U), l, f) != l)
+      census::fail(output, "cannot write recurrence");
   }
-  fclose(f);
+  if (fclose(f) != 0)
+    census::fail(output, "cannot finish writing recurrences");
 }

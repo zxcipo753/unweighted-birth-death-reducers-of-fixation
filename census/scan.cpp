@@ -1,5 +1,6 @@
 // A linear solve only proposes an integer vector. Integer residual inequalities
 // certify the answer.
+#include "io.hpp"
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
@@ -126,13 +127,17 @@ void scan(const W *a, int len, Stats *stats) {
                           ? 2
                           : (S < target * (unit * scale - E) ? 0 : 1));
     if (sign == 1)
-      printf("Check exactly n=%d graph=%llu\n", n, (unsigned long long)a[z]);
+      fprintf(stderr, "inconclusive slope comparison n=%d graph=%llu\n", n,
+              (unsigned long long)a[z]);
     stats->add(sign, second, a[z]);
   }
 }
 int main(int argc, char **argv) {
-  int jobs = argc > 1 ? atoi(argv[1]) : 1;
-  for (n = 2; n <= (argc > 2 ? atoi(argv[2]) : 10); n++) {
+  if (argc > 3)
+    census::fail("usage", "scan [workers [limit]]");
+  int jobs = argc > 1 ? census::workers(argv[1]) : 1;
+  int limit = argc > 2 ? census::number(argv[2], 2, 10, "limit (2..10)") : 10;
+  for (n = 2; n <= limit; n++) {
     sizeM = 0;
     common = 1;
     for (int i = 1; i < n; i++) {
@@ -150,22 +155,12 @@ int main(int argc, char **argv) {
         if (i * j > 1)
           factors[i][j] = common / (2 * i * j - i - j) * (i + j);
     }
-    char file[48];
-    snprintf(file, sizeof(file), "census/g%d.bin", n);
-    FILE *fp = fopen(file, "rb");
-    if (!fp)
-      return 1;
-    fseek(fp, 0, SEEK_END);
-    int total = ftell(fp) / sizeof(W);
-    rewind(fp);
-    vector<W> data(total);
-    if (fread(data.data(), sizeof(W), total, fp) != size_t(total))
-      abort();
-    fclose(fp);
+    const auto data = census::graphs(n);
+    int total = data.size();
     vector<thread> workers;
     vector<Stats> result(jobs);
     for (int i = 0; i < jobs; i++) {
-      int l = total * i / jobs, r = total * (i + 1) / jobs;
+      int l = data.size() * i / jobs, r = data.size() * (i + 1) / jobs;
       workers.emplace_back(scan, data.data() + l, r - l, &result[i]);
     }
     Stats all;
@@ -182,5 +177,7 @@ int main(int argc, char **argv) {
       puts("");
     }
     fflush(stdout);
+    if (all.count[1][0] || all.count[1][1] || all.count[1][2])
+      return 1;
   }
 }

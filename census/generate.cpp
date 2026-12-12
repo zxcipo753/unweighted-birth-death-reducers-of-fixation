@@ -1,5 +1,6 @@
 // Canonical augmentation by a minimum degree vertex. All graphs including
 // disconnected.
+#include "io.hpp"
 #include <algorithm>
 #include <chrono>
 #include <cstdint>
@@ -98,7 +99,9 @@ bool connected() {
   return a == (1 << n) - 1;
 }
 int main(int argc, char **argv) {
-  int limit = argc == 2 ? atoi(argv[1]) : 10;
+  if (argc > 2)
+    census::fail("usage", "generate [limit]");
+  int limit = argc == 2 ? census::number(argv[1], 2, 10, "limit (2..10)") : 10;
   vector<word> pp = {0};
   for (n = 2; n <= limit; n++) {
     vector<word> out;
@@ -133,15 +136,19 @@ int main(int argc, char **argv) {
     char file[48];
     snprintf(file, sizeof(file), "census/g%d.bin", n);
     FILE *fp = fopen(file, "wb");
+    if (!fp)
+      census::fail(file, "cannot open graph table for writing");
     int count = 0;
     for (auto v : out) {
       unpack(v, n);
       if (connected()) {
-        fwrite(&v, sizeof(v), 1, fp);
+        if (fwrite(&v, sizeof(v), 1, fp) != 1)
+          census::fail(file, "cannot write graph record");
         count++;
       }
     }
-    fclose(fp);
+    if (fclose(fp) != 0)
+      census::fail(file, "cannot finish writing graph table");
     printf("N=%d total=%zu connected=%d\n", n, out.size(), count);
     fflush(stdout);
     pp.swap(out);
