@@ -1,0 +1,28 @@
+{
+  "title": "An unweighted reducer of fixation for Birth–death updating",
+  "version": "1.0.0",
+  "publication_date": "2026-12-12",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "<p>We construct the first unweighted simple undirected reducer of fixation for Moran Birth–death updating under uniform initialization. Four cliques of sizes 6, 10, 10 and 6, joined completely along a path, give a connected graph with 32 vertices and 340 edges. A uniformly placed mutant has strictly smaller fixation probability than on the complete graph for every positive relative fitness other than one.</p><p>A coalescence calculation reduces neutral tangency to a Diophantine equation in the two clique sizes. Reflection and complementation reduce the fixation equations to a reciprocal polynomial calculation on 3,001 transient orbits. After extracting the factor r<sup>31</sup>(r − 1)<sup>2</sup>, the fixation gap is a quotient of polynomials of degrees 2,959 and 2,994 with strictly positive integer coefficients.</p><p>An independent exact census of all 11,989,763 connected simple graphs of orders two through ten finds that only the 221 regular graphs match the neutral slope. The minimum order of an unweighted reducer therefore lies between 11 and 32. We also construct an asymmetric loopless directed graph with the same fixation function and a four-vertex unit-weight reducer with loops, and prove a strict neutral deficit for temperature initialization on every non-isothermal graph with strongly connected support.</p>",
+  "keywords": [
+    "evolutionary graph theory",
+    "Moran process",
+    "Birth–death updating",
+    "reducers of fixation",
+    "coalescing random walks",
+    "Markov chains"
+  ]
+}

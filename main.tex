@@ -1,0 +1,1146 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={An unweighted reducer of fixation for Birth-death updating},
+  pdfauthor={Qian Peng and Peiwei Wu}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\rev}{\operatorname{rev}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\remn}{\operatorname{rem}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newcommand{\Bd}{Birth--death}
+\title{An unweighted reducer of fixation\\for Birth--death updating}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
+\date{December 12, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Can an unweighted graph lower the fixation probability of both beneficial
+and deleterious mutants under \Bd{} updating? We give the first such
+connected simple undirected graph for a uniformly placed mutant.
+Take four cliques of orders \(6,10,10,6\) in a path and join consecutive
+cliques completely. A six-variable coalescence calculation selects the
+clique sizes by exact tangency to the well-mixed fixation curve at
+neutrality. After removal of \(r^{31}(r-1)^2\), the gap is a quotient
+of two polynomials with strictly positive integer coefficients.
+We certify this identity on the entire positive fitness axis by solving
+coefficient equations on \(3{,}001\) transient orbits. Separately, an
+exact census of all \(11{,}989{,}763\) connected simple graphs of orders
+two through ten finds that only the \(221\) regular graphs have the
+required neutral slope. The minimum order of a reducer thus lies between
+\(11\) and \(32\).
+\end{abstract}
+
+\section{The unweighted problem}
+
+A mutant of relative fitness \(r>0\) appears at a uniformly chosen vertex
+of a connected graph \(G\) of order \(N\). At each update a vertex is
+chosen to reproduce in proportion to fitness, and its offspring replaces
+a uniformly chosen neighbor. Residents have fitness one. Write
+\(\rho_G(r)\) for the probability that the mutant type takes over.
+The complete graph gives the benchmark
+\[
+ m_N(r)=\frac{r^{N-1}}{M_N(r)},\qquad
+ M_N(r)=\sum_{j=0}^{N-1}r^j .
+\]
+A \emph{reducer of fixation} satisfies \(\rho_G(r)<m_N(r)\) for every
+\(r>0\) other than one. An \emph{amplifier of fixation} satisfies the
+reverse strict inequality on the same set. This distinction matters
+because an amplifier of \emph{selection} favors beneficial mutants
+and disfavors deleterious ones relative to the benchmark
+\cite{Lieberman,Hindersin}.
+
+Allen et al.~\cite[p.~16]{Allen20} asked whether reducers of fixation
+exist for \Bd{} (Bd) updating under uniform initialization. The obstacle
+is already visible at neutrality. Every graph has \(\rho_G(1)=1/N\),
+so a reducer must also match the derivative of \(m_N\) there.
+Allen et al.~\cite[Table~2]{Allen21} computed this derivative numerically
+for all connected simple graphs of orders three through ten. Only
+regular graphs attained the benchmark slope in that calculation, and
+regular graphs agree with the benchmark at every fitness.
+
+Edge weights provide a way to tune the derivative. For background on
+selection on weighted networks see Bhaumik and Masuda~\cite{Bhaumik}.
+Kang~\cite[Proposition~2.3 and Theorem~1.1]{Kang} settled the weighted
+undirected Bd question. He excluded orders at most three and certified
+the diamond \(G(2,2,6)\), the complete split graphs \(\Lambda_N\) for
+\(5\le N\le40\), and \(\Gamma_k=G(k^2,k,k)\) for \(2\le k\le10\).
+He also excluded unweighted Bd reducers of orders three through seven
+by exact arithmetic and classified unweighted death--Birth reducers of
+order at least four as precisely the cycles
+\cite[Corollary~3.3 and Theorem~1.4]{Kang}. In his conclusion
+\cite[Section~7, p.~15]{Kang} he left the unweighted Bd question open.
+
+For integers \(a,b\ge2\), let \(G_{a,b}\) consist of disjoint cliques of
+orders \(a,b,b,a\), in this order, with all edges between consecutive
+cliques and no further edges. Our answer uses \(G=G_{6,10}\). Its
+\(32\) vertices have degrees \(15\) and \(25\), and it has
+\(2\binom{6}{2}+2\binom{10}{2}+2\cdot6\cdot10+10^2=340\) edges.
+
+\begin{theorem}\label{thm:main}
+The unweighted loopless undirected graph \(G_{6,10}\) is a Bd reducer
+of fixation under uniform initialization. More precisely,
+\begin{equation}\label{eq:gap}
+ m_{32}(r)-\rho_G(r)=\frac{r^{31}(r-1)^2 C(r)}{D(r)} ,
+\end{equation}
+where \(C,D\in\mathbb Z[r]\) have degrees \(2959,2994\), respectively.
+Every coefficient of both polynomials is strictly positive.
+\end{theorem}
+
+\begin{theorem}\label{thm:census}
+Among the \(11{,}989{,}763\) isomorphism classes of connected simple
+undirected graphs with \(2\le N\le10\), precisely the \(221\) regular
+graphs satisfy \(\rho_G'(1)=(N-1)/(2N)\). None is a reducer or an
+amplifier of fixation.
+\end{theorem}
+
+Together the theorems put the smallest possible order of an unweighted
+Bd reducer in \([11,32]\). Their proofs are independent. The first
+uses a single integer certificate for one graph. The second replaces
+the numerical slope comparisons of Allen et al.~\cite{Allen21} by
+exact ones and extends the exclusion of Kang~\cite{Kang} through
+order ten.
+
+\section{The neutral constraint}
+
+\subsection{Fixation equations}
+
+Allow a row-stochastic replacement matrix \(P=(p_{ij})\) with strongly
+connected support. A parent at \(i\) sends its offspring to \(j\) with
+probability \(p_{ij}\). For symmetric edge weights \(w_{ij}\), write
+\(w_i=\sum_j w_{ij}\) and \(p_{ij}=w_{ij}/w_i\). A loop contributes
+once to its row sum. For a mutant set \(S\subseteq V\), put
+\[
+ u_{Sj}=\sum_{i\in S}p_{ij}\quad(j\notin S),\qquad
+ d_{Sj}=\sum_{i\notin S}p_{ij}\quad(j\in S),
+\]
+and denote the respective sums over \(j\) by \(u_S,d_S\).
+The probabilities of adding and deleting a vertex are the corresponding
+rates \(ru_{Sj},d_{Sj}\) divided by \(r|S|+N-|S|\).
+Cancelling the holding term in the first-step equation gives the
+fixation probabilities \(f_S=f_S(r)\) as the solution of
+\begin{equation}\label{eq:dir}
+ (d_S+ru_S)f_S
+ =\sum_{j\in S}d_{Sj}f_{S\setminus\{j\}}
+ +r\sum_{j\notin S}u_{Sj}f_{S\cup\{j\}},
+ \qquad f_\varnothing=0,\quad f_V=1 .
+\end{equation}
+We average \(f_{\{i\}}\) over \(i\) to obtain \(\rho_G\).
+Both cut rates are positive at every transient state. From any such
+state a sequence of at most \(N-1\) additions reaches \(V\).
+For fixed \(r>0\), finiteness gives a uniform positive lower bound
+on the probability of absorption within that many steps. The transient
+system is therefore invertible and absorption has finite mean.
+Cramer's rule makes \(f_S\) rational in \(r\), with no positive pole.
+
+Write \(T_i=\sum_jp_{ji}\) for the temperature of \(i\). If \(T_i=1\)
+for all \(i\), the matrix is \emph{isothermal}. Summing incoming and
+outgoing mass gives \(u_S=d_S\) for every cut. The solution then depends
+only on \(|S|\), with successive differences in ratio \(1/r\).
+The boundary values give the singleton probability \(m_N\), as in the
+isothermal theorem~\cite{Lieberman}. In particular this holds on every
+connected regular simple graph. At neutrality,
+\begin{equation}\label{eq:well}
+ m_N(1)=\frac1N,\qquad m_N'(1)=\frac{N-1}{2N},\qquad
+ m_N''(1)=\frac{(N-1)(N-5)}{6N}.
+\end{equation}
+
+For general \(P\), let \(\pi\) be the positive vector of sum one satisfying
+\begin{equation}\label{eq:pi}
+ \pi_iT_i=\sum_jp_{ij}\pi_j .
+\end{equation}
+This is the stationary law of the irreducible ancestral chain jumping
+from \(j\) to \(i\ne j\) at rate \(p_{ij}\). For symmetric weights,
+\(\pi_i\) is proportional to \(1/w_i\), by substitution. Equation
+\eqref{eq:pi} makes \(h(S)=\sum_{i\in S}\pi_i\) harmonic in
+\eqref{eq:dir} at \(r=1\), so \(f_S(1)=h(S)\). Consequently
+\(\rho_G(1)=1/N\). A reducer has a local minimum of \(m_N-\rho_G\)
+at one, and an amplifier of fixation has a local maximum there.
+Either requires exact equality of the first derivatives.
+
+\subsection{Computing the derivative by coalescence}
+
+We give the weak-selection calculation in the time units used below
+(cf.~\cite{Allen21}). Give each arrow \(i\to j\) a neutral rate
+\(p_{ij}\) and multiply it by \(r\) when the parent is mutant.
+The resulting continuous-time chain has the same fixation equations.
+For two neutral ancestral lineages let \(\tau_{ij}\) be their expected
+meeting time. Then \(\tau_{ii}=0\) and, for \(i\ne j\),
+\begin{equation}\label{eq:meet}
+ \sum_k p_{ki}(\tau_{ij}-\tau_{kj})
+ +\sum_k p_{kj}(\tau_{ij}-\tau_{ik})=1 .
+\end{equation}
+Indeed, the lineages follow incoming arrows backwards. Until meeting
+they use disjoint sets of target clocks and jump independently. Strong
+connectivity gives a positive probability of meeting within a bounded
+time uniformly over starting pairs. This proves finiteness and
+uniqueness in \eqref{eq:meet}.
+
+\begin{lemma}\label{lem:slope}
+For a uniform initial singleton,
+\begin{equation}\label{eq:slope}
+ \rho_G'(1)=\frac1N\sum_{i,j}p_{ij}\pi_j\tau_{ij}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write \(x_i\) for the mutant indicator and \(\mathcal L_r\) for the
+copying generator. We have \(\mathcal L_1h=0\) and
+\[
+ (\partial_r\mathcal L_r)h
+   =\sum_{i,j}p_{ij}\pi_j x_i(1-x_j).
+\]
+Differentiating \(\mathcal L_rf=0\) at one gives a Dirichlet problem
+with zero boundary data and this source for \(-\mathcal L_1\).
+Its solution is the expected time integral of the source up to
+absorption, since integrating the transient semigroup gives the inverse
+of the negative transient generator. With a uniform initial singleton,
+the expectation of \(x_i(t)(1-x_j(t))\) is \(1/N\) times the probability
+that the two ancestors are still distinct at time \(t\). Integrating
+this tail probability gives \(\tau_{ij}\).
+\end{proof}
+
+\section{A weighted warm-up}
+
+Kang's diamond illustrates the two steps of the proof in a setting
+where every coefficient fits in a short table. Let \(H(w,\lambda)\)
+have two parts \(\{0,1\}\) and \(\{2,3\}\), four unit cross edges,
+an edge \(23\) of weight \(w\), and a loop of weight \(\lambda\)
+at each of \(2,3\). There are no other edges. Thus \(H(6,0)\) is
+exactly Kang's \(G(2,2,6)\)~\cite{Kang}. The following independent
+calculation reproduces his rational gap.
+
+First set \(\lambda=0\), \(x=1/2\) and \(y=1/(w+2)\). Denote the
+meeting times within the first part, within the second and across parts
+by \(a,b,c\), respectively. Equation \eqref{eq:meet} becomes
+\[
+ \begin{aligned}
+ 4y(a-c)&=1,\\
+ 2[(wy+2x)b-2xc]&=1,\\
+ (2x+2y)c-xa-yb&=1 .
+ \end{aligned}
+\]
+Solving and substituting in \eqref{eq:slope} yields
+\[
+ \rho'_{H(w,0)}(1)-\frac38
+ =\frac{w^2(6-w)}{16(w+4)(w^2+6w+4)} .
+\]
+The zero at \(w=0\) is the regular cycle. The other zero singles out
+the chord weight six.
+
+For the full fixation curve let \(s,t\) be the mutant counts in the
+two parts and now put \(y=1/(w+\lambda+2)\). The addition and deletion
+rates before multiplication of additions by \(r\) are
+\begin{equation}\label{eq:diamond}
+ \begin{aligned}
+ U_s&=(2-s)ty,              & L_s&=s(2-t)y,\\
+ U_t&=(2-t)(s/2+twy),       & L_t&=t((2-s)/2+(2-t)wy).
+ \end{aligned}
+\end{equation}
+For \(H(6,0)\) put \(B_H=2(1+r)R_H\), where
+\[
+ R_H=1232(1+r^6)+3464(r+r^5)+9557(r^2+r^4)+4174r^3.
+\]
+Here are the coefficients of \(B_H f_{s,t}/r^{4-s-t}\), starting
+with the constant term.
+\begin{center}
+\small
+\begin{tabular}{crrrrrrr}
+\toprule
+\((s,t)\)&\(1\)&\(r\)&\(r^2\)&\(r^3\)&\(r^4\)&\(r^5\)&\(r^6\)\\
+\midrule
+\((1,0)\)&3808&14344&22896&8776&2464&&\\
+\((0,1)\)&202&1348&3978&5080&2464&&\\
+\((2,0)\)&17248&23072&26512&25888&9392&2464&\\
+\((0,2)\)&154&950&4390&8794&9392&2464&\\
+\((1,1)\)&952&7394&20068&25090&9392&2464&\\
+\((2,1)\)&4312&22064&26114&27260&26042&9392&2464\\
+\((1,2)\)&616&3146&13118&23654&26042&9392&2464\\
+\bottomrule
+\end{tabular}
+\end{center}
+Multiplication by \(B_H\) reduces \eqref{eq:dir} with
+\eqref{eq:diamond} to seven polynomial identities, with boundary
+numerators \(0,B_H\). For instance the first row gives
+\((r+1/4)f_{1,0}=rf_{1,1}\). Substitution of the table gives zero
+residual in every row. Averaging the two singleton rows gives
+\[
+ \begin{aligned}
+ \rho_{H(6,0)}
+ &=\frac{r^3(2005+7846r+13437r^2+6928r^3+2464r^4)}{B_H},\\
+ m_4-\rho_{H(6,0)}
+ &=\frac{459r^3(r-1)^2(1+7r^2)}{B_H(1+r^2)} .
+ \end{aligned}
+\]
+In the unweighted problem the adjustable parameters must instead
+come from the graph itself.
+
+\section{Choosing the four clique sizes}\label{sec:choice}
+
+In \(G_{a,b}\) the degrees are \(a+b-1\) on the outside and
+\(a+2b-1\) on the inside. Set
+\[
+ x=(a+b-1)^{-1},\qquad y=(a+2b-1)^{-1},\qquad H=2ax+2by .
+\]
+Thus \(\pi\) takes the values \(x/H,y/H\). Permuting vertices within
+cliques and reversing the path leave six types of unordered pairs.
+The table also gives the solution for the graph in Theorem~\ref{thm:main}.
+\begin{center}
+\begin{tabular}{clc}
+\toprule
+Time & Locations of two distinct vertices & Value at \((6,10)\)\\
+\midrule
+\(A_0\)& Same outer clique & \(15\)\\
+\(B_0\)& Same inner clique & \(50/3\)\\
+\(C_0\)& Outer and adjacent inner clique & \(65/4\)\\
+\(D_0\)& Outer and nonadjacent inner clique & \(75/4\)\\
+\(E_0\)& Opposite outer cliques & \(20\)\\
+\(F_0\)& Opposite inner cliques & \(35/2\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Suppress the subscripts in this calculation. Counting incoming arrows
+in \eqref{eq:meet} gives \(Lt=\one\) for \(t=(A,B,C,D,E,F)^{\mathsf T}\),
+where the six equations are
+\begin{equation}\label{eq:six}
+ \begin{aligned}
+ 2[(x+by)A-byC]&=1,\\
+ 2[(y+ax+by)B-axC-byF]&=1,\\
+ (2by+ax)C-(b-1)yB-(a-1)xA-byD&=1,\\
+ (2by+ax)D-byF-axE-byC&=1,\\
+ 2by(E-D)&=1,\\
+ 2[(ax+by)F-axD-(b-1)yB]&=1 .
+ \end{aligned}
+\end{equation}
+For example, in the third row a lineage in the outer clique can jump
+to the occupied inner vertex and meet the other lineage, or to one
+of \(b-1\) other vertices there. The inner lineage can jump to the
+outer clique or across the middle of the path. Jumps preserving the
+pair type cancel from the equation.
+
+Put \(N=2(a+b)\). Equation \eqref{eq:slope} gives
+\(NH\rho_{G_{a,b}}'(1)=vt\), where
+\[
+ v=\big(2a(a-1)x^2,\ 2b(b-1)y^2,\ 4abxy,\ 0,\ 0,\ 2b^2y^2\big).
+\]
+Bordering \(L\) tests the slope without having to simplify six rational
+functions. Subtract \(vL^{-1}\) times the first six rows from the last
+row. The determinant becomes \(\det(L)[H(N-1)/2-vt]\). Explicitly, put
+\[
+ \begin{aligned}
+ F_1&=a^2+3ab-a+b^2-b,\\
+ F_2&=a^2+5ab-a+3b^2-3b,\\
+ J(a,b)&=a(a-1)^2+ab(5a-6)+(6a-2)b^2-(a-1)b^3+b .
+ \end{aligned}
+\]
+Expansion of the bordered determinant in \eqref{eq:six} gives
+\begin{equation}\label{eq:border}
+ \det\begin{pmatrix}L&\one\\ v&H(N-1)/2\end{pmatrix}
+ =\frac{-32ab^3 F_1F_2}{(a+b-1)^5(a+2b-1)^7}\,J(a,b).
+\end{equation}
+Both \(F_1,F_2\) are positive. Uniqueness in \eqref{eq:meet} implies
+that \(L\) is nonsingular. Thus the tangency condition is precisely
+the Diophantine equation \(J(a,b)=0\).
+
+\begin{proposition}\label{prop:min}
+Every integral solution of \(J(a,b)=0\) with \(a,b\ge2\) has
+\(a\ge6\) and \(b\ge10\). Equality in both bounds is attained.
+\end{proposition}
+\begin{proof}
+For fixed \(a\ge2\), \(J(a,b)/b^3\) is strictly decreasing in \(b>0\),
+since the coefficients of \(b^{-1},b^{-2},b^{-3}\) are positive.
+At \(b=9\) one has
+\[
+ J(a,9)=a^3+43a^2-296a+576>0 ,
+\]
+as the quadratic part has negative discriminant. At \(b=10\),
+\[
+ J(a,10)=(a-6)(a^2+54a-135),
+\]
+whose only integral zero is six. Finally \(J(a,11)\) is convex in
+\(a\ge2\), with \(J(2,11)=-20\) and \(J(5,11)=-800\). It is negative
+throughout \([2,5]\), and the monotonicity just proved excludes those
+values of \(a\) for all \(b\ge11\).
+\end{proof}
+
+Another solution is \((21,15)\), of order \(72\). This certifies only
+tangency for that graph. For \((6,10)\) one can bypass the determinant
+expansion altogether by substituting the six table entries directly
+into \eqref{eq:six} and \eqref{eq:slope}.
+
+The middle join is the only route between the two halves of the path,
+so lineages in opposite halves must cross this bottleneck to meet.
+The reflection leaves two degree classes whose contributions to the
+slope can balance exactly. Indeed, at \((6,10)\) the local quantity
+\(1+2\sum_i p_{ij}\tau_{ij}\) is \(24\) at an outer vertex and \(40\)
+at an inner vertex, and each class has total \(\pi\)-mass \(1/2\),
+giving the required mean \(32\). The four-clique path thus realizes an
+integer point on the tangency curve, whereas none of the nonregular
+two- or three-module graphs in the search of Section~\ref{sec:modules}
+attained tangency.
+
+\section{A polynomial system for the fixation curve}\label{sec:pencil}
+
+\subsection{From labelled sets to count orbits}
+
+Index the cliques of \(G\) from \(0\) to \(3\) and put
+\(m=(6,10,10,6)\), \(q=(5,3,3,5)\). Every arrow along an edge out
+of clique \(i\) has neutral rate \(q_i/75\). Let \(s_j\) count the
+mutants in clique \(j\). In units of \(1/75\), the addition and deletion
+rates in clique \(j\), before applying the fitness multiplier, are
+\begin{equation}\label{eq:cut}
+ U_j(s)=(m_j-s_j)\sum_{|i-j|\le1}q_i s_i,\qquad
+ L_j(s)=s_j\sum_{|i-j|\le1}q_i(m_i-s_i).
+\end{equation}
+Even within a clique, source and target have opposite types, so no
+loop correction is needed. The rates depend only on \(s\). In fact
+the permutations within the cliques act transitively on all subsets
+with these counts. Reversal of the path is another automorphism.
+Write \([s]=\min_{\rm lex}\{s,\rev(s)\}\). Summing the rates to each
+target orbit gives the same value for either representative of a
+source orbit. Total fitness also agrees, so this is strong lumpability
+for the discrete chain, including its holding probability.
+
+There are \(7\cdot11\cdot11\cdot7=5929\) count vectors, of which
+\(7\cdot11=77\) are fixed by reversal. Hence there are
+\((5929+77)/2=3003\) orbits, including the absorbing states \(0_*,1_*\)
+for the empty and full sets. Order the \(3001\) transient representatives
+by increasing total count, then lexicographically. Denote the outer
+and inner singleton orbits by \(o,i\), respectively.
+
+For each transient \(s\), collect the nonzero rates \(L_j(s)\) at
+\([s-e_j]\) and \(U_j(s)\) at \([s+e_j]\). First add rates to identical
+targets. Then divide the entire row by the greatest common divisor of
+its collected rates, including both boundary targets. Call the resulting
+entries \(\ell_{st},u_{st}\), with sums \(d_s,u_s\), respectively.
+For transient indices set
+\begin{equation}\label{eq:matrix}
+ \begin{aligned}
+ B_0&=(d_s\delta_{st}-\ell_{st})_{s,t},&
+ B_1&=(u_s\delta_{st}-u_{st})_{s,t},\\
+ B(r)&=B_0+rB_1,& b_s(r)&=r u_{s1_*}.
+ \end{aligned}
+\end{equation}
+The fixation vector solves \(B(r)f=b(r)\). Deletions lower the total
+count by one and additions raise it by one. Thus \(B_0\) is lower
+triangular and \(B_1\) upper triangular, both with positive diagonal.
+Let \(\Delta=\det B(r)\), and let \(\Delta_t\) replace column \(t\)
+in this determinant by \(b(r)\).
+
+\subsection{Why the determinant loses thirty-eight degrees}
+
+Complementation acts on the orbits by \(\bar s=[m-s]\). It interchanges
+additions and deletions, preserving the row divisors. Denote its
+permutation matrix on transient states by \(J\), distinct from the
+polynomial \(J(a,b)\) in Section~\ref{sec:choice}. Then
+\[
+ JB_0J=B_1,\qquad JB(-1)J=-B(-1).
+\]
+
+\begin{lemma}\label{lem:rank}
+The determinant \(\Delta\) is divisible by \((1+r)^{39}\), and every
+\(\Delta_t\) is divisible by \((1+r)^{38}\) in \(\mathbb Z[r]\).
+The polynomial \(P_*(r)=\Delta/(1+r)^{38}\) satisfies
+\begin{equation}\label{eq:reciprocal}
+ \deg P_*=2963,\qquad P_*(0)=\prod_s d_s,\qquad
+ P_*(r)=r^{2963}P_*(1/r).
+\end{equation}
+\end{lemma}
+\begin{proof}
+A fixed orbit has \(m-s=s\) or \(m-s=\rev(s)\). The unique solution
+of the first equation is among the \(77\) solutions of the second.
+One of these vectors is fixed by reversal and the remaining \(76\)
+pair off. Thus \(J\) has \(39\) fixed points, and the dimension of
+its positive eigenspace exceeds that of its negative eigenspace by
+\(39\). The matrix \(B(-1)\) interchanges the two spaces, so its
+rank is at most \(3001-39\). Replacing one column increases rank
+by at most one.
+
+Expand each column about \(r=-1\). For a nonzero determinant term,
+the number of columns contributing their constant parts cannot exceed
+the rank of the constant matrix. This forces the claimed powers, and monicity
+makes both divisions integral. The triangular matrices give the
+constant term and degree \(3001\) of \(\Delta\). Finally
+\(JB(r)J=rB(1/r)\) gives reciprocity after division.
+\end{proof}
+
+The singleton weights \(12/32\) and \(20/32\) now give by Cramer's rule
+\begin{equation}\label{eq:ratio}
+ \rho_G=\frac{A}{B_*},\qquad
+ A=\frac{6\Delta_o+10\Delta_i}{(1+r)^{38}},\qquad B_*=16P_* .
+\end{equation}
+These formulas specify the integer polynomials directly from the graph.
+It remains to certify their coefficients and the sign of the gap.
+
+\section{The integer certificate}\label{sec:certificate}
+
+\subsection{Checking a proposed denominator}
+
+Set \(h=2963\). The certificate consists of \(1482\) integers
+\(c_0,\ldots,c_{1481}\), stored as \texttt{HALF} in the accompanying
+verifier. Define a candidate \(\widehat P=\sum_{k=0}^h p_k r^k\) by
+\[
+ p_k=p_{h-k}=2^{862}3^{601}5^{333}c_k
+ \quad(0\le k\le1481).
+\]
+Check first that \(p_0=\prod_s d_s\). To prove that \(\widehat P=P_*\)
+we recover solution numerators for \emph{all} transient states, although
+only two enter the final average.
+
+Write \(Z_s=\sum_{k=0}^h z_{s,k}r^k\), set \(Z_{0_*}=0\),
+\(Z_{1_*}=\widehat P\), and take coefficients outside \([0,h]\) to
+be zero. The equation for \(f_s=Z_s/\widehat P\) at coefficient \(k\) is
+\begin{equation}\label{eq:column}
+ d_s z_{s,k}=\sum_t\ell_{st}z_{t,k}
+      +\sum_t u_{st}(z_{t,k-1}-z_{s,k-1}).
+\end{equation}
+Both sums include absorbing targets. The first uses only earlier rows
+at the current index. The second uses the preceding column. The
+following operations determine all coefficients.
+\begin{enumerate}
+\item Start with the zero column at index \(-1\). For \(k=0,\ldots,1481\)
+set the boundary entries to \(0,p_k\). In increasing row order evaluate
+the right side of \eqref{eq:column}, divide by \(d_s\) and require
+zero remainder. Use the quotient for \(z_{s,k}\).
+\item After each such column, fill the opposite column by
+\(z_{s,h-k}=p_k-z_{\bar s,k}\) for every state.
+\item At \(k=1482\) check \eqref{eq:column} directly in every transient
+row, using the original collected rates before division by the row gcd.
+\end{enumerate}
+
+To see why this suffices, define
+\[
+ \mathcal D_s z=\sum_t\ell_{st}(z_s-z_t),\qquad
+ \mathcal U_s z=\sum_t u_{st}(z_s-z_t).
+\]
+These operators annihilate constants and exchange roles under
+complementation. For the columns \(z_k=(z_{s,k})_s\), the residuals
+therefore satisfy
+\begin{equation}\label{eq:residual}
+ R_{s,k}=\mathcal D_s z_k+\mathcal U_s z_{k-1}
+       =-R_{\bar s,h+1-k}.
+\end{equation}
+Indeed \(z_{s,h-k}=p_k-z_{\bar s,k}\) holds in either direction by
+reciprocity, including the exterior zero columns. Hence the divisions
+through \(1481\) and the single central check at \(1482\) prove every
+equation through \(h+1=2964\). This argument applies to any reciprocal
+candidate. It does not presuppose a solution of the polynomial system.
+
+\subsection{Normalization and coprimality}
+
+The integer calculation gives zero remainder in every division and
+zero in every central residual. Put
+\[
+ \widehat A=6Z_o+10Z_i,\qquad \widehat B=16\widehat P .
+\]
+Both have degree \(2963\). Modulo \(65521\) their leading coefficients
+are both \(4527\), and the polynomial Euclidean algorithm gives a gcd
+of degree zero. Trial division through \(256\) certifies primality.
+Since both degrees survive reduction, a common nonconstant primitive
+integer factor would remain nonconstant modulo this prime. Gauss's
+lemma therefore gives coprimality over \(\mathbb Q\).
+
+Since \(\Delta(0)\ne0\), the system has a unique solution over
+\(\mathbb Q(r)\). Equations \eqref{eq:ratio} and \eqref{eq:column}
+give \(\widehat A/\widehat B=A/B_*\), so \(\widehat B\) divides \(B_*\)
+over \(\mathbb Q\). Their degrees agree and both constant terms are
+\(16\prod_s d_s\). Thus \(\widehat B=B_*\), \(\widehat P=P_*\) and
+\(\widehat A=A\). In particular the rational function in
+\eqref{eq:ratio} is reduced up to a constant.
+
+\subsection{The sign for every positive fitness}
+
+Form the integer polynomials
+\begin{equation}\label{eq:polys}
+ \begin{aligned}
+ D&=M_{32}B_*,& E&=r^{31}B_*-M_{32}A,\\
+ Q&=E/(1-r)^2,& C&=Q/r^{31}.
+ \end{aligned}
+\end{equation}
+Division by \(1-r\) takes cumulative sums of coefficients in ascending
+order, checks that the final sum vanishes and drops it. Both divisions
+are exact, and multiplication back gives \(E=(r-1)^2 Q\). Counting
+signs in the resulting arrays gives
+\begin{center}
+\begin{tabular}{crrrr}
+\toprule
+Polynomial & Degree & \(\ord_0\) & Positive coefficients & Negative coefficients\\
+\midrule
+\(Q\)&2990&31&2960&0\\
+\(C\)&2959&0&2960&0\\
+\(D\)&2994&0&2995&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By \eqref{eq:ratio} and \eqref{eq:polys}, the difference of the two
+fixation probabilities is \(E/D\). The first \(31\) coefficients
+of \(Q\) vanish. All \(2960\) coefficients of \(C\) and all \(2995\)
+coefficients of \(D\) are strictly positive. Thus \eqref{eq:gap}
+holds, and its only zero on the positive axis is the double zero at one.
+\end{proof}
+
+\subsection{Two Sturm checks}
+
+We give the root counts as additional checks on the sign calculation.
+For the signed remainder method see Basu, Pollack and Roy~\cite{BPR}.
+For \(f=C\) or \(D\), write \(f=\sum_{j=0}^n a_jr^j\).
+The classical sequence starts with \(f,f',R\), where positive rescaling
+of the third term gives
+\begin{equation}\label{eq:sturm}
+ \begin{aligned}
+ R&=-n^2a_n\remn(f,f')\\
+  &=\sum_{j=0}^{n-2}
+    \big((j+1)a_{n-1}a_{j+1}-n(n-j)a_na_j\big)r^j .
+ \end{aligned}
+\end{equation}
+Indeed the quotient is \(r/n+a_{n-1}/(n^2a_n)\). Every coefficient in
+\eqref{eq:sturm} is negative in both cases.
+\begin{center}
+\begin{tabular}{crccc}
+\toprule
+\(f\)& Negative coefficients of \(R\)& Signs at \(0^+\)& Signs at \(+\infty\)& Roots in \((0,\infty)\)\\
+\midrule
+\(C\)&2958&\( +,+,- \)&\( +,+,- \)&\(1-1=0\)\\
+\(D\)&2993&\( +,+,- \)&\( +,+,- \)&\(1-1=0\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+This three-term prefix is itself a Sturm chain on the positive axis.
+Its last term never vanishes there. At a zero of \(f'\) the other
+terms have opposite signs by division, so the variation does not
+change. A common zero of \(f,f'\) would force \(R=0\). Crossing a
+zero of \(f\) therefore decreases the variation by one. Removing the
+factor \(r^{31}\) from \(Q\) excludes only the endpoint zero.
+
+For each original polynomial \(p=Q,D\) a second, generalized Sturm
+chain is the full signed Euclidean sequence
+\[
+                  p(r),\qquad r+2,\qquad -p(-2).
+\]
+In both cases \(p(-2)\ne0\). The middle term has the sign of \(p'\)
+at any positive root, since the coefficient test gives \(p'(r)>0\)
+there. The endpoint variations agree and \(Q(1),D(1)>0\).
+
+\subsection{Reproducing the coefficient calculation}
+
+The standalone verifier \texttt{verify\_unweighted\_bd\_reducers.py}
+constructs the labelled adjacency matrix and
+checks the \(28\) adjacent transpositions within the cliques and the
+reflection. For each of the \(5929\) vectors it takes the first \(s_j\)
+vertices of clique \(j\), counts cuts among the \(680\) directed arrows
+and compares them with \eqref{eq:cut}. It checks the two representatives
+and complementation on the collected rows. Transitivity within cliques
+extends the count to every labelled set. The verifier then performs
+\eqref{eq:column}--\eqref{eq:sturm} with integers. Only adjacent
+columns and the singleton entries at both ends need to be retained.
+
+For reproducibility, the following SHA-256 digests use coefficients in
+ascending order, one lowercase hexadecimal integer without a prefix
+per line, with zero written as \(0\) and a line feed after every entry.
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+ & SHA-256\\
+\midrule
+\(A\)&{\scriptsize\texttt{2ed9dd5a747ea8cb7603f8bb07550ad4964411917675eea3c739ebbd5099d981}}\\
+\(B_*\)&{\scriptsize\texttt{fe4f271118e42d08a88925804d54e9e99df1ddbd1412e275e9f44651dceb7a77}}\\
+\(Q\)&{\scriptsize\texttt{bfea2cadf9b6a463933810ea7a08a297fb1c9856cf06374b369df87827b99f62}}\\
+\(D\)&{\scriptsize\texttt{349e88bf08238714ef077d4c7d67e8ff3df5bd48f534c643cd2653693733d9e1}}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+One can generate the candidate without determinant expansion. Over a
+finite field, the series for \(f\) starts at zero with first coefficient
+\(B_0^{-1}b'(0)\). Each subsequent coefficient is obtained by applying
+\(-B_0^{-1}B_1\). A fixed linear functional on \(6004\) successive
+vectors and the Berlekamp--Massey algorithm give a proposed recurrence.
+Normalizing to \(\prod_s d_s\) gave reciprocal polynomials of degree
+\(2963\) for \(980\) primes. Chinese remaindering their first halves
+gave the candidate integers. The residual and coprimality arguments
+certify these integers independently of the choice of functional,
+the modular reconstruction and any estimate of coefficient size.
+
+\section{Neutral derivatives and the two fitness limits}\label{sec:limits}
+
+Two triangular recursions give checks at opposite ends of the fitness
+range. They also supply inexpensive tests for candidate graphs.
+
+\subsection{Rare successful invasions}
+
+At \(r=0\) the transient system in \eqref{eq:dir} is triangular in
+increasing order of set size, with diagonal \(d_S>0\). Its solution
+is analytic there. In the coefficient equation of order \(k\), larger
+sets occur only at order \(k-1\). Induction on \(k\), solving from
+smaller to larger sets at fixed \(k\), gives
+\[
+ f_S(r)=r^{N-|S|}l_S+O(r^{N-|S|+1})\qquad(S\ne\varnothing).
+\]
+Taking the first possible nonzero coefficient gives
+\begin{equation}\label{eq:low}
+ l_V=1,\qquad
+ l_S=\frac{\sum_{j\notin S}u_{Sj}l_{S\cup\{j\}}}{d_S},\qquad
+ L_0(G)=\frac1N\sum_i l_{\{i\}} .
+\end{equation}
+This recursion sums the contributions of paths that only add mutants.
+A reducer must have \(L_0(G)\le1\), since \(m_N(r)\sim r^{N-1}\)
+as \(r\downarrow0\).
+
+\subsection{Extinction at high fitness}
+
+Suppose there are no loops and \(N\ge3\). Set \(z=1/r\) and write
+\eqref{eq:dir} for extinction \(1-f_S\), dividing through by \(r\).
+At \(z=0\) the system is triangular in decreasing order of set size
+with positive diagonal \(u_S\). The same induction gives zero
+coefficients below degree \(|S|\). For a singleton \(i\) the coefficient
+of \(z\) is \(T_i\), and for \(\{i,j\}\) the coefficient of \(z^2\) is
+\[
+ b_{ij}=\frac{(T_i-p_{ji})T_j+(T_j-p_{ij})T_i}
+                   {2-p_{ij}-p_{ji}} .
+\]
+Indeed the denominator is the outgoing cut rate of the pair, and
+the two numerator terms correspond to the two possible deletions.
+Returning to the singleton gives the second coefficient
+\(-T_i^2+\sum_{j\ne i}p_{ij}b_{ij}\). Since \(\sum_i T_i=N\),
+\begin{equation}\label{eq:high}
+ \begin{aligned}
+ 1-\rho_G(r)&=r^{-1}+C_2(G)r^{-2}+O(r^{-3}),\\
+ C_2(G)&=\frac1N\left(-\sum_i T_i^2+
+             \sum_{i<j}(p_{ij}+p_{ji})b_{ij}\right).
+ \end{aligned}
+\end{equation}
+Thus a reducer in this class requires \(C_2(G)\ge0\). For the unique
+simple connected graph of order two the expansion of \(m_2\) gives
+\(C_2=-1\).
+
+\subsection{Exact values for the four-clique path}
+
+Differentiating \(B_*\rho_G=A\) twice at one gives
+\begin{equation}\label{eq:jet}
+ \begin{aligned}
+ \rho_G(1)&=\frac1{32},&
+ \rho_G'(1)&=\frac{31}{64},&
+ \rho_G''(1)&=\frac{23522919721}{5404246976}.
+ \end{aligned}
+\end{equation}
+The six meeting times in Section~\ref{sec:choice} also satisfy
+\eqref{eq:meet} on all \(496\) labelled pairs. The slope obtained
+this way agrees with \eqref{eq:jet}. In particular the double zero
+is strict to second order, with
+\[
+ m_{32}''(1)-\rho_G''(1)
+     =\frac{2Q(1)}{D(1)}=\frac{2263715}{337765436}>0 .
+\]
+The two endpoint recursions give independently
+\[
+ C_2(G)=\frac{[r^{2990}]Q}{[r^{2994}]D}=\frac{2951}{596400},
+ \qquad
+ L_0(G)=\frac{[r^{31}]A}{B_*(0)}
+       =1-\frac{C(0)}{D(0)} .
+\]
+The latter equality and \eqref{eq:low} specify the exact fraction
+without printing its \(2815\)-bit reduced denominator. Integer
+comparison gives
+\[
+ 66002921994276142193 < 10^{20}L_0(G) < 66002921994276142194 .
+\]
+The verifier compares the two rational evaluations of \(L_0\) and
+evaluates \eqref{eq:high} on the labelled graph.
+
+\section{An exact census through ten vertices}\label{sec:census}
+
+For each order we compare \(\rho_G'(1)\) with \((N-1)/(2N)\).
+The last two columns count endpoint inequalities among \emph{all}
+graphs in the row, independently of the slope comparison.
+\begin{center}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{rrrrrrr}
+\toprule
+ & &\multicolumn{3}{c}{Neutral slope}& &\\
+\cmidrule(lr){3-5}
+\(N\)& Connected & Below & Equal & Above & \(C_2>0\)& \(L_0>1\)\\
+\midrule
+2&1&0&1&0&0&0\\
+3&2&0&1&1&0&0\\
+4&6&0&2&4&0&0\\
+5&21&1&2&18&0&0\\
+6&112&7&5&100&1&4\\
+7&853&55&4&794&6&32\\
+8&11,117&671&17&10,429&134&336\\
+9&261,080&14,890&22&246,168&3,007&7,441\\
+10&11,716,571&659,784&167&11,056,620&141,149&333,432\\
+\midrule
+Total&11,989,763&675,408&221&11,314,134&144,297&341,245\\
+\bottomrule
+\end{tabular}
+\end{center}
+Already at order five the graph with edges \(02,01,14,13,24,23,34\)
+has slope \(15314/38335<2/5\) and \(L_0=52903/52920\).
+Its smaller slope forces the fixation curve above the benchmark
+immediately to the left of one. This illustrates why suppression of
+weak selection alone cannot answer the question.
+
+\subsection{One representative per isomorphism class}
+
+Encode the lower adjacency triangle in the order
+\((1,0),(2,0),(2,1),\ldots\), most significant bit first. Generate
+all graphs by adding one vertex to each representative at the preceding
+order, retaining disconnected parents. The added vertex must be
+eligible for minimum degree. If the old minimum is \(d\), its degree
+is at most \(d+1\), and equality requires adjacency to every old
+minimum-degree vertex.
+
+Initially color by increasing degree. Refine by ordering vertices
+first by old color and then by their vector of neighbor counts into
+the old color classes. Require the added vertex to stay in the first
+cell. To see completeness, delete a vertex from the final first cell
+of any desired graph. Its parent is present up to isomorphism by
+induction. Restoring its neighborhood on that representative passes
+the degree test and every refinement test, since the old cell order
+is preserved by refinement.
+
+At stability, individualize a vertex of the first unresolved cell in
+all possible ways and refine again. A choice may be skipped when
+a transposition fixing every other vertex is an automorphism exchanging
+it with a choice already made. The minimum leaf code is invariant under
+relabeling, and equal codes describe identical labelled graphs. Sorting
+and removing duplicates thus leaves one graph per class. A breadth-first
+traversal selects the connected graphs.
+
+\subsection{Exact rational slopes by lifting}
+
+Let \(u\) be the least common multiple of the degrees,
+\(h_i=u/\deg(i)\) and \(H=\sum_i h_i\). Let \(M\) be the matrix in
+\eqref{eq:meet} on unordered distinct pairs multiplied by \(u\).
+For \(x=M^{-1}\one\) we have \(\tau=ux\). By \eqref{eq:slope},
+\begin{equation}\label{eq:Z}
+ Z=NH\rho_G'(1)=\sum_{\{i,j\}\in E(G)}2h_i h_j x_{ij}.
+\end{equation}
+The sum counts each edge once. Through order eight a separate
+calculation borders \(M\) and uses fraction-free elimination, and
+evaluates \eqref{eq:low} with fractions on every nonempty subset.
+
+For the full census, index the rows of \(M\) by \(\nu\) and set
+\[
+ b=\sum_\nu\left\lceil\log_2(2M_{\nu\nu}+1)\right\rceil .
+\]
+The off-diagonal absolute row sum is at most the diagonal, since
+\(M\) is a scaled negative generator killed at meeting. Even after
+replacing one column by ones the row norm is at most
+\(2M_{\nu\nu}+1\) in the one-norm. Hadamard's inequality bounds the
+absolute values of the determinant and all Cramer determinants by
+\(2^b\). Also \(u\le2520\) and
+\(\sum_{\{i,j\}\in E(G)}2h_i h_j\le90\cdot2520^2<2^{30}\).
+Hence the reduced numerator and denominator of \(Z\) are bounded
+by \(2^{b+30}\) and \(2^b\), respectively.
+
+Factor \(M\) modulo \(p=268435399\). Starting with \(v_0=\one\),
+perform the Hensel lifting steps
+\[
+ M z_j\equiv v_j\pmod p,\qquad
+ v_{j+1}=(v_j-Mz_j)/p,\qquad
+ k=\left\lceil\frac{2b+31}{27}\right\rceil .
+\]
+Every division is checked. Summing the equations gives
+\(M\sum_{j<k}p^jz_j=\one-p^kv_k\). The same weighted sum as in
+\eqref{eq:Z}, with carries, gives \(Z\bmod p^k\). Since \(p>2^{27}\),
+\[
+                 p^k>2\cdot2^{b+30}2^b .
+\]
+Two different fractions within these bounds cannot have the same
+residue, by cross multiplication. Thus the digits determine the
+exact rational value, and \(2Z=(N-1)H\) can be tested exactly.
+The modular factorizations succeeded at this prime for every
+nonregular graph in the census.
+
+\subsection{Integer bounds for the signs}
+
+A separate calculation uses \(u=2520\) throughout, scaling \(M,h_i,H\)
+accordingly. A floating-point solve proposes an integer vector \(w\)
+approximating \(s\tau\), where \(s=2^{41}\). Compute in integers
+\(e=\|Mw-us\one\|_\infty\). The inverse of \(M\) is nonnegative,
+since up to a positive factor it is the integral of the transient
+transition matrix of the two lineages. Applying that inverse to the
+two bounds on \(Mw\) gives, for \(e<us\),
+\[
+                  \frac{w}{us+e}\ \le\ x\ \le\ \frac{w}{us-e}
+\]
+componentwise. Integer cross products compare the weighted sums of
+these bounds with the target in \eqref{eq:Z}. Every nonregular graph
+was separated by these bounds.
+
+For \eqref{eq:high}, clearing the degree denominators uses the least
+common multiple of the positive integers \(2ij-i-j\) for possible
+degrees \(i,j\). At order ten this is \(230512394339373470401677600\).
+The scaled temperatures are at most \(9\cdot2520\) and the pair
+multipliers \((i+j)/(2ij-i-j)\) are at most three for positive
+denominator. The absolute sum fits below \(2^{127}\).
+For \eqref{eq:low}, propagate lower and upper integer bounds for
+\(2^{36}l_S\), rounding down and up at each division. All rates
+are nonnegative and the scaled rate sum is at most \(10\cdot2520\).
+The calculation checks bounds on the stored integers before subsequent
+multiplication. Every nonregular singleton average was separated from
+one. Regular graphs have \(L_0=1\).
+
+\begin{proof}[Proof of Theorem~\ref{thm:census}]
+The generation argument covers every connected simple graph in the
+stated range. The exact slope test gives the equality column in the
+table, and the integer bounds separate every nonregular graph.
+The \(221\) regular graphs are isothermal. Their entire curves equal
+\(m_N\), so none satisfies a strict inequality. For every other graph,
+the nonzero slope difference forces opposite signs on the two sides
+of neutrality sufficiently close to one.
+\end{proof}
+
+\section{The search over regular modules}\label{sec:modules}
+
+The construction arose from a separate search in which each vertex
+of a connected template is replaced by a regular vertex-transitive
+module. Adjacent modules are joined completely. The nested family
+starts with a vertex and repeatedly takes a disjoint union or complete
+join of identical copies. Consecutive operations of the same kind
+are combined. The simple family allows a singleton, a clique or an
+independent set. Interchangeable positions are sorted where possible.
+The counts are parameter assignments, which may describe isomorphic
+graphs.
+\begin{center}
+\small
+\begin{tabular}{cccrr}
+\toprule
+Modules & Total order & Family & Nonregular assignments & Surviving ties\\
+\midrule
+2&\(3\)--\(400\)&Nested&45,927,007&0\\
+3&\(3\)--\(90\)&Nested&57,879,471&0\\
+4&\(4\)--\(42\)&Nested&95,236,853&1\\
+5&\(5\)--\(30\)&Simple&27,797,468&0\\
+\midrule
+\multicolumn{3}{l}{Total}&226,840,799&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+To explain the reduction, let \(m_i\) be the size of module \(i\),
+\(x_i\) the reciprocal of its degree in the full graph,
+\(w_i=m_ix_i\), \(s_i=\sum_{j\sim i}w_j\) and \(H=\sum_i w_i\).
+Here \(i\sim j\) refers to the template. By transitivity there is
+one meeting time \(t_{ij}\) for each pair of distinct modules.
+For the internal combinatorial Laplacian \(L_i\), let \(\lambda\)
+range over the spectrum on the orthogonal complement of the constants,
+including extra zeros and counting multiplicities. Put
+\[
+ K_i=\sum_\lambda\frac1{s_i+x_i\lambda},\qquad
+ a_i=\frac{m_i}{1+s_iK_i},\qquad
+ R_i=1+2\sum_{j\sim i}w_j t_{ij}.
+\]
+A disjoint union of \(l\) copies repeats each nonconstant mode \(l\)
+times and adds \(l-1\) zero modes. A complete join shifts each repeated
+mode by the number of new neighbors and adds \(l-1\) eigenvalues equal
+to the new order. These rules follow by splitting into vectors constant
+on each copy and vectors summing to zero there.
+
+For the matrix \(T\) of within-module meeting times write
+\(F=s_iI+x_iL_i\). Equation \eqref{eq:meet} prescribes the off-diagonal
+entries of \(FT+TF\) to be \(R_i\). The solution with zero diagonal is
+\[
+ T=\frac{R_i}{2}\left(s_i^{-1}\one\one^{\mathsf T}-a_i F^{-1}\right).
+\]
+Indeed the common diagonal of \(F^{-1}\) is
+\((1/s_i+K_i)/m_i\) by transitivity and the trace formula. Substitution
+checks the off-diagonal entries, and the common row sum of \(T\) is
+\(V_i=a_iK_iR_i/2\). For \(i\ne j\) this leaves
+\[
+ \begin{aligned}
+ (s_i+s_j)t_{ij}
+   &=1+\sum_{\substack{k\sim i\\k\ne j}} w_k t_{kj}
+       +\sum_{\substack{k\sim j\\k\ne i}} w_k t_{ki}\\
+   &\quad+\one_{\{i\sim j\}}(x_iV_i+x_jV_j).
+ \end{aligned}
+\]
+The diagonal of \(FT+TF\) gives \(1+2\sum_u p_{uv}\tau_{uv}=a_iR_i\)
+for a vertex \(v\) in module \(i\). Thus the slope test reduces to
+\(\sum_i w_i a_i R_i=NH\).
+
+A nonzero residual modulo a prime excludes rational equality whenever
+all denominators and pivots are invertible. The tests used \(65521\),
+\(65497\) and \(65479\), passing unusable reductions to the next test.
+The sole survivor was \(G_{6,10}\) up to reordering. Its rational
+tie was established in Section~\ref{sec:choice}. The bounds in this
+search apply only to the families and orders displayed.
+
+\section{Direction, loops and the initial distribution}
+
+\subsection{An asymmetric directed graph with the same fixation function}
+
+Replace each undirected edge of \(G\) by two opposite unit arcs.
+Choose three vertices in the left outer clique and replace their
+six mutual arcs by a directed three-cycle with weight two on each
+arc. This loopless graph has asymmetric support. Each vertex retains
+its row sum, and every deleted direction has a two-step route around
+the cycle, preserving strong connectivity.
+
+In clique \(j\) each vertex still has internal outgoing weight \(m_j-1\)
+and each unordered pair has total weight two. A subset of \(s_j\)
+vertices therefore sends internal weight
+\[
+           s_j(m_j-1)-s_j(s_j-1)=s_j(m_j-s_j)
+\]
+to the rest of the clique. Its complementary subset sends the same
+weight back. All interclique weights are unchanged. Normalizing the
+rows thus gives \eqref{eq:cut} for every subset, even though the
+triangle has lost some symmetries. The count process, its reflection
+quotient and the uniform singleton distribution on that quotient
+are unchanged. The directed graph has exactly the same \(\rho_G(r)\)
+for all \(r>0\).
+
+\subsection{Unit loops and uniform slowdown}
+
+For \(0<\alpha<1\), replacing \(P\) by \((1-\alpha)P+\alpha I\)
+multiplies every changing rate in \eqref{eq:dir} by \(1-\alpha\).
+All fixation probabilities are preserved. For example, placing the
+old row sum on each diagonal of a loopless weighted graph realizes
+\(\alpha=1/2\).
+
+There is also a four-vertex example in which every present edge and
+loop has weight one. In \(H(1,1)\) put \(B_L=2(1+r)R_L\), where
+\[
+ R_L=60(1+r^6)+233(r+r^5)+413(r^2+r^4)+436r^3.
+\]
+Substitution of \(w=\lambda=1\) in \eqref{eq:diamond} and elimination
+in the seven transient equations give
+\[
+ \begin{aligned}
+ \rho_{H(1,1)}
+   &=\frac{3r^3(39+154r+231r^2+152r^3+40r^4)}{B_L},\\
+ m_4-\rho_{H(1,1)}
+   &=\frac{r^3(r-1)^2(r+3)(10r^2+3r+1)}{B_L(1+r^2)} .
+ \end{aligned}
+\]
+This is strictly positive away from neutrality for \(r>0\).
+For each four-vertex example the verifier also applies
+\eqref{eq:column} to all fourteen labelled transient sets, including
+the coefficient one degree above the denominator.
+
+\subsection{Temperature initialization}
+
+The initial law is essential to the slope constraint. For temperature
+initialization, studied in connection with fixation and long-term
+evolution in \cite{Allen21,Sharma22,Sharma25}, the initial probability
+at \(i\) is \(T_i/N\), including any loop in \(T_i\).
+
+\begin{proposition}
+For every strongly connected replacement matrix,
+\(\rho_G^{\mathrm{temp}}(1)\le1/N\), with equality precisely when
+the matrix is isothermal.
+\end{proposition}
+\begin{proof}
+At neutrality \(N\rho_G^{\mathrm{temp}}(1)=\sum_i T_i\pi_i\).
+By \eqref{eq:pi} the coefficients of each \(\log\pi_i\) in the first
+sum below cancel. The tangent inequality for the concave logarithm,
+\(\log x\le x-1\), gives
+\[
+ 0=\sum_{i,j}p_{ij}\pi_j\log\frac{\pi_i}{\pi_j}
+ \le\sum_{i,j}p_{ij}(\pi_i-\pi_j)
+ =1-\sum_j T_j\pi_j .
+\]
+Equality forces \(\pi_i=\pi_j\) on every arc, hence uniform \(\pi\)
+by strong connectivity. Equation \eqref{eq:pi} makes this equivalent
+to \(T_i=1\) everywhere.
+\end{proof}
+
+For the unweighted path \(P_3\), write \(H,L,J\) for fixation
+probabilities from the center alone, a leaf alone and the center with
+one leaf. The three relevant equations are
+\[
+ (r+2)H=rJ,\qquad (2r+1)L=2rJ,\qquad (r+2)J=r+2L .
+\]
+The center has temperature \(2\) and each leaf has temperature \(1/2\).
+Consequently
+\[
+ \begin{aligned}
+ \rho_{P_3}^{\mathrm{temp}}(r)
+   &=\frac{2H+L}{3}=\frac{2r^2(r+1)}{(r+2)(2r^2+r+2)},\\
+ m_3(r)-\rho_{P_3}^{\mathrm{temp}}(r)
+   &=\frac{r^2(r^2+2)}{(1+r+r^2)(r+2)(2r^2+r+2)}>0 .
+ \end{aligned}
+\]
+The gap at one is \(1/15\). Under uniform initialization the gap
+must vanish there, and it is the second-order contact in
+Theorem~\ref{thm:main} that permits strict reduction on both sides.
+
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+
+\bibitem{Allen20}
+B.~Allen, C.~Sample, R.~Jencks, J.~Withers, P.~Steinhagen,
+L.~Brizuela, J.~Kolodny, D.~Parke, G.~Lippner and Y.~A.~Dementieva.
+Transient amplifiers of selection and reducers of fixation for
+death--Birth updating on graphs.
+\emph{PLoS Comput. Biol.} \textbf{16}(1) (2020), e1007529.
+\doi{10.1371/journal.pcbi.1007529}.
+
+\bibitem{Allen21}
+B.~Allen, C.~Sample, P.~Steinhagen, J.~Shapiro, M.~King,
+T.~Hedspeth and M.~Goncalves.
+Fixation probabilities in graph-structured populations under weak selection.
+\emph{PLoS Comput. Biol.} \textbf{17}(2) (2021), e1008695.
+\doi{10.1371/journal.pcbi.1008695}.
+
+\bibitem{BPR}
+S.~Basu, R.~Pollack and M.-F.~Roy.
+\emph{Algorithms in Real Algebraic Geometry}.
+2nd ed., Springer, Berlin, 2006.
+
+\bibitem{Bhaumik}
+J.~Bhaumik and N.~Masuda.
+Constant-selection evolutionary dynamics on weighted networks.
+\emph{Proc. R. Soc. A} \textbf{480} (2024), 20240223.
+\doi{10.1098/rspa.2024.0223}.
+
+\bibitem{Hindersin}
+L.~Hindersin and A.~Traulsen.
+Most undirected random graphs are amplifiers of selection for
+birth-death dynamics, but suppressors of selection for death-birth dynamics.
+\emph{PLoS Comput. Biol.} \textbf{11}(11) (2015), e1004437.
+\doi{10.1371/journal.pcbi.1004437}.
+
+\bibitem{Kang}
+S.~Kang.
+Reducers of fixation for Birth--death and death--Birth updating on
+weighted graphs.
+Zenodo preprint, December 4, 2026.
+\doi{10.5281/zenodo.24810592}.
+
+\bibitem{Lieberman}
+E.~Lieberman, C.~Hauert and M.~A.~Nowak.
+Evolutionary dynamics on graphs.
+\emph{Nature} \textbf{433} (2005), 312--316.
+\doi{10.1038/nature03204}.
+
+\bibitem{Sharma22}
+N.~Sharma and A.~Traulsen.
+Suppressors of fixation can increase average fitness beyond amplifiers
+of selection.
+\emph{Proc. Natl. Acad. Sci. USA} \textbf{119}(37) (2022), e2205424119.
+\doi{10.1073/pnas.2205424119}.
+
+\bibitem{Sharma25}
+N.~Sharma, S.~G.~Das, J.~Krug and A.~Traulsen.
+Graph-structured populations elucidate the role of deleterious
+mutations in long-term evolution.
+\emph{Nat. Commun.} \textbf{16} (2025), 2355.
+\doi{10.1038/s41467-025-57552-9}.
+
+\end{thebibliography}
+\end{document}

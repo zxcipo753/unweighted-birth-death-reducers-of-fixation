@@ -1,0 +1,7 @@
+dist/
+*.log
+*.aux
+*.out
+*.toc
+__pycache__/
+.DS_Store
